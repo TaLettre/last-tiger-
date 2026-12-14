@@ -1,0 +1,202 @@
+body:is([data-state='cinematic'], [data-state='finale']) :is(#utility, #veil, .skip-link) {
+  display: none;
+}
+body:is([data-state='cinematic'], [data-state='finale']) #game {
+  cursor: none;
+}
+#film,
+#frame {
+  position: fixed;
+  pointer-events: none;
+  overflow: hidden;
+}
+#film {
+  inset: 0;
+}
+#frame {
+  inset: var(--bars) var(--sides);
+  box-shadow: 0 0 0 100vmax #020303;
+}
+#skip {
+  position: absolute;
+  bottom: max(12px, 3.4vh);
+  right: calc(var(--sides) + 4vw);
+  color: #c7c6bf;
+  font:
+    500 clamp(10px, 0.83vw, 15px) var(--mono),
+    'Microsoft YaHei',
+    sans-serif;
+  letter-spacing: 0.09em;
+  text-shadow: 0 1px 4px #000;
+}
+.caption {
+  position: absolute;
+  left: 5.3%;
+  bottom: 8%;
+  max-width: 91%;
+  color: #ece8dc;
+  letter-spacing: 0.095em;
+  font-size: clamp(12px, 1.06vw, 22px);
+  text-shadow:
+    0 2px 4px #000,
+    0 0 19px #000e;
+  line-height: 1.65;
+  isolation: isolate;
+}
+.caption:before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -62% -30% -68% -30%;
+  background: radial-gradient(ellipse at 35% 66%, #080b0ee0, transparent 69%);
+}
+#opening b,
+#prologue b {
+  display: block;
+  color: #dfac7d;
+  font-size: 0.89em;
+  letter-spacing: 0.23em;
+  margin-bottom: 0.53em;
+}
+#opening {
+  padding-left: 1em;
+  border-left: 2px solid #c48045;
+  font-size: clamp(12px, 1.21vw, 24px);
+  font-weight: 600;
+}
+#opening b {
+  font-size: 0.82em;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  color: #ffc485;
+}
+#reveal div {
+  font: 600 clamp(13px, 1.12vw, 23px) var(--narrow);
+  color: #e69b7a;
+  letter-spacing: 0.228em;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+#reveal div:before {
+  content: '';
+  height: 2px;
+  width: 2em;
+  background: #ae563b;
+}
+#reveal strong {
+  display: flex;
+  align-items: baseline;
+  gap: 0.32em;
+  font: 700 clamp(27px, 3.25vw, 76px)/1.17 var(--narrow);
+  letter-spacing: 0.012em;
+  margin: 0.084em 0 0.192em;
+  color: #f0ecdf;
+}
+#reveal strong span {
+  font:
+    700 0.516em 'Microsoft YaHei UI',
+    'PingFang SC',
+    sans-serif;
+  letter-spacing: 0.08em;
+}
+#reveal p {
+  font-size: 0.91em;
+  color: #d9d6cb;
+}
+#guards {
+  position: absolute;
+  left: 50%;
+  top: 94px;
+  transform: translateX(-50%);
+  width: min(496px, 87vw);
+  border: 1px solid #101313;
+  padding: 4px 9px 7px;
+  font: 600 14px var(--narrow);
+  letter-spacing: 0.145em;
+  color: #e1dbca;
+  background: linear-gradient(90deg, #101213cf, #171919e6, #101213cf);
+  text-shadow: none;
+}
+#guards > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+#guards span {
+  font-size: 12px;
+  color: #c1b9aa;
+}
+#guards:not([hidden]) ~ #announce {
+  top: max(163px, 18.5%);
+}
+#heavy-cycle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 5px;
+  color: #eabd85;
+}
+#heavy-cycle.urgent {
+  color: #ff9776;
+}
+#heavy-line {
+  height: 2px;
+  background: #49433c;
+  box-shadow: none;
+}
+#heavy-time {
+  font: 500 11px/1.2 var(--mono), 'Microsoft YaHei', sans-serif;
+  white-space: nowrap;
+  letter-spacing: 0.06em;
+}
+#escort-count {
+  margin-left: 3px;
+  color: #f1e6d2;
+  font: 500 12px var(--mono);
+}
+.integrity {
+  background: #484441;
+  height: 6px;
+  mask-image: repeating-linear-gradient(
+    90deg,
+    #000 0 calc(6.25% - 2px),
+    transparent calc(6.25% - 2px) 6.25%
+  );
+}
+#integrity {
+  display: block;
+  height: 100%;
+  border-top: 1px solid #c8836e;
+  background: linear-gradient(#a84c37, #8c3b2c);
+  border-right: 3px solid #dfd5bf;
+}
+body[data-state='won'] #result {
+  font-size: clamp(26px, 3.05vw, 44px);
+  letter-spacing: 0.072em;
+}
+@media (max-width: 700px) {
+  #reveal strong {
+    font-size: 5.1vw;
+  }
+  #reveal div {
+    font-size: 2.25vw;
+  }
+  .caption,
+  #opening {
+    font-size: clamp(9px, 1.83vw, 12px);
+    letter-spacing: 0.018em;
+  }
+  #guards {
+    letter-spacing: 0.052em;
+  }
+  #reveal p {
+    letter-spacing: 0;
+  }
+}
+@media (min-aspect-ratio: 23/10) {
+  #skip {
+    bottom: calc(var(--bars) + 12px);
+  }
+}

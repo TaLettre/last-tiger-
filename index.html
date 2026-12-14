@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="sharp" data-buttons="block">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      document.documentElement.classList.add('m-enter')
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700)
+    </script>
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="gaming" />
+    <meta name="theme-color" content="#101314" />
+    <meta
+      name="description"
+      content="柏林 1945 末路狂虎。驾驶 237 号虎式坦克，在柏林市中心抵御四波进攻。"
+    />
+    <meta property="og:title" content="BERLIN 1945 // LAST TIGER" />
+    <meta property="og:description" content="末路狂虎 · 单人 3D 坦克战役" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <title>BERLIN 1945 // LAST TIGER · 柏林 1945 末路狂虎</title>
+  </head>
+  <body data-state="title">
+    <a class="skip-link" href="#deploy">跳至进入战场</a>
+    <main>
+      <section id="stage" class="hero" data-enter aria-label="柏林 1945 单人坦克战役">
+        <canvas id="game" aria-label="柏林战场实时三维画面" tabindex="-1"></canvas>
+        <div id="veil"></div>
+        <div id="title" class="wrap">
+          <div class="brand">
+            <span class="berlin">
+              <i></i>
+              BERLIN 1945
+            </span>
+            <h1 aria-label="Berlin 1945 // Last Tiger 末路狂虎"><span class="name">LAST TIGER</span></h1>
+            <span class="cn">末路狂虎</span>
+            <p class="place">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.8" />
+              </svg>
+              1945年4月　·　柏林市中心
+            </p>
+          </div>
+          <div class="actions">
+            <button class="primary action" id="deploy">
+              <svg viewBox="0 0 24 24"><path d="m4 4 7 8-7 8m9-16 7 8-7 8" stroke-width="3" /></svg>
+              <strong>进入战场</strong>
+              <span>DEPLOY</span>
+            </button>
+            <button class="action" id="guide">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M1.8 5h20.4v14H1.8Z M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M7.5 15.2h9"
+                />
+              </svg>
+              <strong>操作说明</strong>
+              <span>CONTROLS</span>
+            </button>
+          </div>
+        </div>
+        <div id="utility">
+          <button id="sound" aria-label="关闭声音" title="声音 M" aria-pressed="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9h4l5-4v14l-5-4H3Z" />
+              <path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14" />
+              <path class="off" d="m16 9 6 6m-6 0 6-6" />
+            </svg>
+          </button>
+          <button id="screen" aria-label="切换全屏" title="全屏 F">
+            <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg>
+          </button>
+        </div>
+        <div id="footer">
+          <div class="campaign">
+            <svg viewBox="0 0 42 42">
+              <path d="M12 2h18v10h10v18H30v10H12V30H2V12h10Z" />
+              <path class="ink" d="M16 2h10v14h14v10H26v14H16V26H2V16h14Z" />
+            </svg>
+            <span>单人战役</span>
+            <i></i>
+            <span class="latin">SINGLE PLAYER</span>
+          </div>
+          <div class="unit">
+            <svg viewBox="0 0 110 42" aria-label="虎式坦克侧影" role="img">
+              <path d="M3 12h6v1h25V9h5l4-4h15V2h9v3h8l5 3h5v9h-9l-1 2h20l5 3v4H31l1-6h9v-3h-6v-2H9v1H3Z" />
+              <path d="M35 26h61q6 1 2 6l-10 7H43l-9-7q-4-4 1-6Z" fill="none" stroke-width="2" />
+              <g id="wheels"></g>
+            </svg>
+            <div>
+              <b>
+                TIGER I
+                <em>/</em>
+                <span>237</span>
+              </b>
+              <small>PZ.KPFW. VI AUSF. E</small>
+            </div>
+          </div>
+        </div>
+        <div id="hud" hidden></div>
+        <div id="film" hidden>
+          <div id="frame">
+            <div id="opening" class="caption">
+              <b>1945年4月 · 柏林西线防区 // 虎式 237 号战车</b>
+              <span>“守住中央广场——绝不能让敌军先遣装甲突破防线。”</span>
+            </div>
+            <div id="prologue" class="caption">
+              <b>1945年4月 · 柏林 // </b><span>敌前锋已被肃清——但街道尽头传来了更沉重的柴油机轰鸣……</span>
+            </div>
+            <div id="reveal" class="caption">
+              <div>ALERT // SOVIET GUARDS BREAKTHROUGH</div>
+              <strong>IS-2 (MOD. 1944) <span>· 柏林近卫重型突破群</span></strong>
+              <p>122mm D-25T 巨炮警告 · 规避正面强袭 · 捕捉其长装填间隙反击弱点</p>
+            </div>
+          </div>
+          <div id="skip">[SPACE] / [ESC]　跳过</div>
+        </div>
+        <div id="loading" role="status">正在生成柏林街区</div>
+      </section>
+      <section id="manual" class="panel" hidden>
+        <div class="eyebrow">FIELD MANUAL</div>
+        <h2>操作说明</h2>
+        <div id="keys"></div>
+        <p class="hint">十字表示瞄准点，圆环表示炮口方向。<br />1 穿墙开洞　2 轰塌楼体　加速撞穿门廊<br />剧情过场中按 Space 或 Esc 跳过。</p>
+        <button class="action primary" id="back">
+          <strong>返回</strong>
+          <span>ESC</span>
+        </button>
+      </section>
+      <section id="summary" class="panel" hidden>
+        <div class="eyebrow" id="result-label"></div>
+        <h2 id="result"></h2>
+        <div id="score"></div>
+        <div class="actions">
+          <button class="action primary" id="resume">
+            <strong>继续战斗</strong>
+            <span>RESUME</span>
+          </button>
+          <button class="action" id="retry">
+            <strong>重新出击</strong>
+            <span>REDEPLOY</span>
+          </button>
+          <button class="action" id="home">
+            <strong>主菜单</strong>
+            <span>MAIN MENU</span>
+          </button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
